@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible FAQ Component</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom focus outline for keyboard navigation */
+        :focus-visible {
+            outline: 3px dashed #3b82f6;
+            outline-offset: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-6 font-sans text-slate-800">
+
+    <main class="w-full max-w-2xl bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+        <h1 class="text-3xl font-bold mb-6 text-slate-900">Frequently Asked Questions</h1>
+        
+        <div class="space-y-4" id="faq-accordion">
+            <!-- FAQ Item 1 -->
+            <div class="border-b border-slate-200 pb-4">
+                <button 
+                    class="faq-button w-full flex justify-between items-center py-2 text-left font-semibold text-lg hover:text-blue-600 transition-colors"
+                    aria-expanded="false"
+                    aria-controls="answer-1"
+                    id="question-1"
+                >
+                    <span>What technologies are used in this component?</span>
+                    <svg class="w-5 h-5 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div 
+                    id="answer-1" 
+                    role="region" 
+                    aria-labelledby="question-1" 
+                    class="hidden mt-2 text-slate-600 leading-relaxed"
+                >
+                    This component is built using semantic HTML, utility classes from Tailwind CSS, and vanilla JavaScript to handle state and ARIA attributes.
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="border-b border-slate-200 pb-4">
+                <button 
+                    class="faq-button w-full flex justify-between items-center py-2 text-left font-semibold text-lg hover:text-blue-600 transition-colors"
+                    aria-expanded="false"
+                    aria-controls="answer-2"
+                    id="question-2"
+                >
+                    <span>Why is Web Accessibility (WCAG) important?</span>
+                    <svg class="w-5 h-5 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div 
+                    id="answer-2" 
+                    role="region" 
+                    aria-labelledby="question-2" 
+                    class="hidden mt-2 text-slate-600 leading-relaxed"
+                >
+                    Accessibility ensures that digital environments are inclusive for everyone, including users with disabilities who rely on screen readers or keyboard navigation.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.faq-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                const answerId = button.getAttribute('aria-controls');
+                const answer = document.getElementById(answerId);
+                const icon = button.querySelector('svg');
+
+                // Toggle ARIA state
+                button.setAttribute('aria-expanded', !isExpanded);
+                
+                // Toggle Visibility & Animation
+                if (!isExpanded) {
+                    answer.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                } else {
+                    answer.classList.add('hidden');
+                    icon.classList.remove('rotate-180');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
